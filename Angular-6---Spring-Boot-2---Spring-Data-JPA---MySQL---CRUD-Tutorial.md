@@ -199,7 +199,7 @@ export class EmployeeService {
 Let's update EmployeeListComponent component which will be used to display a list of employee, create a new employee, and delete employee.
 
 Update/remove content of todo-list.component.ts inside src/app directory and add the following code to it -
-```html
+```javascript
 import { Observable } from "rxjs";
 import { EmployeeService } from "./../employee.service";
 import { Employee } from "./../employee";
@@ -222,18 +222,6 @@ export class EmployeeListComponent implements OnInit {
   reloadData() {
     this.employees = this.employeeService.getEmployeesList();
   }
-
-  // updateActive(isActive: boolean) {
-  //   this.employeeService.updateEmployee(this.employee.id,
-  //     { firstName: this.employee.firstName, lastName: this.employee.lastName,
-  //       emailID: this.employee.emailId })
-  //     .subscribe(
-  //       data => {
-  //         console.log(data);
-  //         this.employee = data as Employee;
-  //       },
-  //       error => console.log(error));
-  // }
 
   deleteEmployee(id: number) {
     this.employeeService.deleteEmployee(id)
