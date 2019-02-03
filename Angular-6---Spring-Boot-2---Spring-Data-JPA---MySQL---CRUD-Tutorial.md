@@ -330,3 +330,142 @@ export class CreateEmployeeComponent implements OnInit {
     <h4>You submitted successfully!</h4>
 </div>
 ```
+## EmployeeDetailsComponent- employee-details.component.ts
+This component shows a details of employee -
+```javascript
+import { Employee } from './../employee';
+import { Component, OnInit, Input } from '@angular/core';
+import { EmployeeService } from '../employee.service';
+import { EmployeeListComponent } from '../employee-list/employee-list.component';
+
+@Component({
+  selector: 'app-employee-details',
+  templateUrl: './employee-details.component.html',
+  styleUrls: ['./employee-details.component.css']
+})
+export class EmployeeDetailsComponent implements OnInit {
+
+  @Input() employee: Employee;
+
+  constructor(private employeeService: EmployeeService, private listComponent: EmployeeListComponent) { }
+
+  ngOnInit() {
+  }
+}
+```
+## Create template for EmployeeDetailsComponent employee-details.component.html
+```html
+<div *ngIf="employee">
+    <div>
+        <label>Name: </label> {{employee.firstName}}
+    </div>
+    <div>
+        <label>Age: </label> {{employee.lastName}}
+    </div>
+    <div>
+        <label>Active: </label> {{employee.emailId}}
+    </div>
+    <div>
+        <label>Active: </label> {{employee.active}}
+    </div>
+
+    <span class="button is-small btn-primary" *ngIf='employee.active' (click)='updateActive(false)'>Inactive</span>
+
+    <span class="button is-small btn-primary" *ngIf='!employee.active' (click)='updateActive(true)'>Active</span>
+
+    <span class="button is-small btn-danger" (click)='deleteEmployee()'>Delete</span>
+
+    <hr/>
+</div>
+```
+## AppRoutingModule - app-routing.module.ts
+```javascript
+import { EmployeeDetailsComponent } from './employee-details/employee-details.component';
+import { CreateEmployeeComponent } from './create-employee/create-employee.component';
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+import { EmployeeListComponent } from './employee-list/employee-list.component';
+
+const routes: Routes = [
+  { path: '', redirectTo: 'employee', pathMatch: 'full' },
+  { path: 'employees', component: EmployeeListComponent },
+  { path: 'add', component: CreateEmployeeComponent },
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
+```
+## AppComponent - app/app.component.ts
+Defines the logic for the app's root component, named AppComponent. The view associated with this root component becomes the root of the view hierarchy as you add components and services to your app.
+```javascript
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  title = 'Angular 6 + Spring Boot 2 + Spring Data JPA + MySQL + CRUD Tutorial';
+}
+```
+## app/app.component.html
+Defines the HTML template associated with the root AppComponent.
+```html
+<div class="container">
+    <h2>{{title}}</h2>
+    <hr>
+
+    <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
+        <!-- Links -->
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a routerLink="employees" class="btn btn-primary active" role="button" routerLinkActive="active">Employees</a>
+            </li>
+            <li class="nav-item" style="margin-left: 10px;">
+                <a routerLink="add" class="btn btn-primary active" role="button" routerLinkActive="active">Add</a>
+            </li>
+        </ul>
+
+    </nav>
+    <router-outlet></router-outlet>
+</div>
+```
+## app/app.module.ts	
+Defines the root module, named AppModule, that tells Angular how to assemble the application. Initially declares only the AppComponent. As you add more components to the app, they must be declared here.
+```javascript
+import { BrowserModule } from '@angular/platform-browser';
+import { NgModule } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+import { CreateEmployeeComponent } from './create-employee/create-employee.component';
+import { EmployeeDetailsComponent } from './employee-details/employee-details.component';
+import { EmployeeListComponent } from './employee-list/employee-list.component';
+import { HttpClientModule } from '@angular/common/http';
+@NgModule({
+  declarations: [
+    AppComponent,
+    CreateEmployeeComponent,
+    EmployeeDetailsComponent,
+    EmployeeListComponent
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    FormsModule,
+    HttpClientModule
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+```
+## Build and run Angular 6 and Spring boot Application
+– Build and Run Spring Boot project with commandlines: mvn clean install and mvn spring-boot:run.
+– Run the Angular App with command: ng serve.
+– Open browser for url http://localhost:4200/:
+
